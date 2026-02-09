@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bună Pui! ❤️</title>
+  <style>
+    body, html {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; font-family: 'Arial Rounded MT Bold', sans-serif;
+    }
+
+    body {
+      /* CULORI FUNDAL DIN SCREENSHOT */
+      background: linear-gradient(135deg, #cf9fff 0%, #a1c4fd 50%, #c2e9fb 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #fireworksCanvas {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .card {
+      /* CARD TRANSPARENT (GLASSMORPHISM) */
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 50px 40px;
+      border-radius: 60px;
+      max-width: 480px;
+      width: 85%;
+      text-align: center;
+      position: relative;
+      z-index: 100;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      animation: gentleFloat 5s ease-in-out infinite;
+      margin: auto;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* CULOARE TEXT DIN SCREENSHOT */
+    h1 { color: #d63384; font-size: 2.1rem; margin-top: 0; }
+    p { color: #444; line-height: 1.6; font-size: 1.15rem; }
+
+    .warning-text {
+      color: #d63384; font-weight: bold; display: block;
+      margin: 20px 0; background: rgba(255, 255, 255, 0.2);
+      padding: 12px; border-radius: 20px;
+    }
+
+    .question-text { font-weight: bold; font-size: 1.25rem; color: #222; }
+
+    .btn-container { display: flex; justify-content: center; gap: 15px; margin-top: 25px; min-height: 60px; }
+
+    button {
+      background: #ff4d6d; color: white; border: none;
+      padding: 15px 35px; border-radius: 40px;
+      font-size: 1.1rem; font-weight: bold; cursor: pointer;
+      transition: 0.3s; box-shadow: 0 8px 15px rgba(255, 77, 109, 0.3);
+    }
+
+    button:hover { transform: scale(1.08); background: #ff3355; }
+
+    #noBtn { background: rgba(255,255,255,0.4); color: #777; box-shadow: none; }
+
+    .float-emoji {
+      position: absolute;
+      bottom: -100px;
+      z-index: 5;
+      pointer-events: none;
+      animation: moveUp 9s linear infinite;
+    }
+
+    @keyframes moveUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    #overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.92);
+      display: none; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 1000; color: white;
+    }
+    #overlay img { width: 240px; border-radius: 40px; border: 4px solid #ff4d6d; }
+  </style>
+</head>
+<body>
+
+  <canvas id="fireworksCanvas"></canvas>
+
+  <div class="card" id="card">
+    <h1>Bună Pui! 🐻💗</h1>
+    <p>
+      Știu că ai avut o sesiune epuizantă, stresantă, cu puțin somn și zile fără somnic, iar anul nu a fost cel mai bun :( <br><br>
+      Știu că nu îți plac neapărat chestiile mult prea siropoase, așa că dacă vrei să știi ce urmează apasă pe buton.
+    </p>
+    <button onclick="next()">Mai departe</button>
+  </div>
+
+  <div id="overlay">
+    <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/wYyTHMm50f4Dm/giphy.gif" alt="Nu nu">
+    <h2 style="margin-top: 20px;">Ți-am zis să nu fii curioasă! 😜</h2>
+  </div>
+
+  <script>
+    let hasClickedNoOnce = false;
+
+    const emojis = ["❤️","💖","🐻","🐰","🐶","🐱","🩷","💘","✨","🐾"];
+    setInterval(() => {
+      const el = document.createElement("div");
+      el.className = "float-emoji";
+      el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 95 + "vw";
+      el.style.fontSize = (30 + Math.random() * 20) + "px"; // Emoji-uri mai mari
+      el.style.animationDuration = (8 + Math.random() * 6) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 14000);
+    }, 450);
+
+    function next() {
+      document.getElementById("card").innerHTML = `
+        <h1>🐶💞🐱</h1>
+        <p>
+          <span class="warning-text">
+            Mai jos ai două butoane, unul DA unul NU, nici să nu încerci să apeși pe NU fiindcă nu vrei să știi ce va apărea dacă îl apeși!
+          </span>
+          <span class="question-text">
+            Vrei să ieșim la cină în seara de 14 februarie, pentru o seară minunată la fel ca și tine!? ✨
+          </span>
+        </p>
+        <div class="btn-container">
+            <button id="yesBtn" onclick="final()">Daaa 💕</button>
+            <button id="noBtn" onmouseover="moveNo()" onclick="handleNo()">NU</button>
+        </div>
+      `;
+    }
+
+    function handleNo() {
+      if (!hasClickedNoOnce) {
+        document.getElementById('overlay').style.display = 'flex';
+        setTimeout(() => {
+          document.getElementById('overlay').style.display = 'none';
+          hasClickedNoOnce = true;
+        }, 3000);
+      }
+    }
+
+    function moveNo() {
+      if (hasClickedNoOnce) {
+        const btn = document.getElementById('noBtn');
+        btn.style.position = 'fixed';
+        btn.style.left = Math.random() * (window.innerWidth - btn.offsetWidth) + 'px';
+        btn.style.top = Math.random() * (window.innerHeight - btn.offsetHeight) + 'px';
+        btn.innerText = "Nope!";
+      }
+    }
+
+    function final() {
+      document.getElementById("card").innerHTML = `
+        <h1 style="color: #d63384;">Mă bucur că ai acceptat! 🥰</h1>
+        <p>
+          Să nu uiți să mă anunți ce ai ales.<br>
+          O să vorbim despre asta pe wapp.<br><br>
+          <span style="font-size: 1.7rem; font-weight: bold; color: #d63384;">Love you! 💖</span>
+        </p>
+      `;
+      if(document.getElementById('noBtn')) document.getElementById('noBtn').remove();
+      startFireworks();
+    }
+
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x; this.y = y; this.color = color;
+        /* ARTIFICII MAI LENTE */
+        this.velocity = { x: (Math.random() - 0.5) * 4, y: (Math.random() - 0.5) * 4 };
+        this.alpha = 1; this.friction = 0.98; this.gravity = 0.04;
+      }
+      draw() {
+        ctx.save(); ctx.globalAlpha = this.alpha;
+        ctx.beginPath(); ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = this.color; 
+        ctx.shadowBlur = 8; ctx.shadowColor = "white"; // Glow ca in poza
+        ctx.fill(); ctx.restore();
+      }
+      update() {
+        this.velocity.x *= this.friction; this.velocity.y *= this.friction;
+        this.velocity.y += this.gravity; this.x += this.velocity.x; this.y += this.velocity.y;
+        this.alpha -= 0.005; // Dispar mai lent
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        if (p.alpha > 0) { p.update(); p.draw(); }
+        else { particles.splice(i, 1); }
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    function startFireworks() {
+      /* CULORI ARTIFICII ALBE/STRĂLUCITOARE DIN POZĂ */
+      const colors = ['#ffffff', '#fffbe6', '#e6f7ff', '#ffd700'];
+      let count = 0;
+      const interval = setInterval(() => {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height * 0.5;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 40; i++) particles.push(new Particle(x, y, color));
+        count++;
+        if (count > 20) clearInterval(interval);
+      }, 800);
+    }
+  </script>
+</body>
+</html>
